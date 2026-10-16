@@ -3,6 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import { useI18n } from "../i18n/I18nContext";
 import { Logo } from "./Logo";
 import { LanguageToggle } from "./LanguageToggle";
+import { Icon } from "./Icons";
 import type { TranslationKey } from "../i18n/translations";
 
 const navItems: { to: string; labelKey: TranslationKey }[] = [
@@ -17,8 +18,8 @@ export function Header() {
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     `px-3 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
       isActive
-        ? "text-primary-700 bg-primary-50"
-        : "text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100"
+        ? "text-primary-300 bg-primary-500/10"
+        : "text-ink-300 hover:text-ink-50 hover:bg-surface-elevated"
     }`;
 
   return (
@@ -48,38 +49,17 @@ export function Header() {
           </div>
 
           <button
-            className="md:hidden btn-ghost p-2"
+            className="md:hidden flex items-center justify-center rounded-lg p-2 text-ink-300 transition-colors hover:bg-surface-elevated hover:text-ink-50"
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? t("nav.close") : t("nav.menu")}
             aria-expanded={mobileOpen}
           >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              {mobileOpen ? (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              ) : (
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              )}
-            </svg>
+            <Icon name={mobileOpen ? "close" : "menu"} size={22} />
           </button>
         </div>
 
         {mobileOpen && (
-          <nav className="md:hidden py-3 border-t border-neutral-200/60 animate-slide-up">
+          <nav className="md:hidden py-3 border-t border-ink-800/80 animate-slide-down">
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <NavLink
@@ -106,7 +86,7 @@ export function Header() {
               >
                 {t("nav.profile")}
               </NavLink>
-              <div className="pt-2 border-t border-neutral-200/60 mt-2">
+              <div className="pt-2 border-t border-ink-800/80 mt-2">
                 <LanguageToggle />
               </div>
             </div>

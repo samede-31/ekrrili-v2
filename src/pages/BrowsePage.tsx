@@ -1,70 +1,90 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { categories } from "../data/categories";
+import { demoListings } from "../data/demoListings";
+import { ListingCard } from "../components/ListingCard";
+import { Icon } from "../components/Icons";
 
 export function BrowsePage() {
   const { t } = useI18n();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
+  const filteredListings = demoListings.filter((listing) => {
+    if (selectedCategory !== "all" && listing.categoryKey !== selectedCategory) {
+      return false;
+    }
+    return true;
+  });
+
   return (
     <div className="container-app section-padding animate-fade-in">
-      <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900 mb-6">
+      <h1 className="text-xl sm:text-2xl font-bold text-ink-50 mb-6">
         {t("browse.title")}
       </h1>
 
-      {/* Search Bar */}
+      {/* Search & Filter Bar */}
       <div className="card p-4 mb-6">
         <div className="flex flex-col sm:flex-row gap-3">
-          <div className="flex-1">
+          <div className="relative flex-1">
+            <Icon
+              name="search"
+              size={18}
+              className="absolute top-1/2 -translate-y-1/2 start-4 text-ink-400 pointer-events-none"
+            />
             <input
               type="text"
-              className="input"
+              className="input ps-11"
               placeholder={t("browse.search.placeholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <select
-            className="input sm:w-48"
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-          >
-            <option value="all">{t("browse.filter.all")}</option>
-            {categories.map((cat) => (
-              <option key={cat.key} value={cat.key}>
-                {t(cat.key as never)}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      {/* Results */}
-      <div className="flex items-center justify-between mb-4">
-        <p className="text-sm text-neutral-500">
-          {t("browse.results.count", { count: 0 })}
-        </p>
-      </div>
-
-      <div className="card p-16 text-center">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-neutral-100 mb-4">
-          <svg
-            className="h-8 w-8 text-neutral-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={1.5}
-              d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"
+          <div className="relative sm:w-52">
+            <select
+              className="input-select ps-4 pe-10"
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+            >
+              <option value="all">{t("browse.filter.all")}</option>
+              {categories.map((cat) => (
+                <option key={cat.key} value={cat.key}>
+                  {t(cat.key as never)}
+                </option>
+              ))}
+            </select>
+            <Icon
+              name="chevron-right"
+              size={16}
+              className="absolute top-1/2 -translate-y-1/2 end-4 text-ink-400 pointer-events-none rotate-90"
             />
-          </svg>
+          </div>
         </div>
-        <p className="text-neutral-500">{t("browse.results.empty")}</p>
       </div>
+
+      {/* Results header */}
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-sm text-ink-400">
+          {t("browse.results.count", { count: filteredListings.length })}
+        </p>
+        <span className="badge-demo">{t("browse.demo.notice")}</span>
+      </div>
+
+      {/* Results grid */}
+      {filteredListings.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+          {filteredListings.map((listing, i) => (
+            <ListingCard key={i} listing={listing} />
+          ))}
+        </div>
+      ) : (
+        <div className="card p-16 text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-surface-elevated mb-4">
+            <Icon name="inbox" size={28} className="text-ink-600" />
+          </div>
+          <p className="text-ink-400">{t("browse.results.empty")}</p>
+        </div>
+      )}
     </div>
   );
 }

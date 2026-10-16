@@ -1,16 +1,18 @@
+import type { IconName } from "../components/Icons";
+
 export interface CategoryInfo {
   key: string;
-  icon: string;
+  iconName: IconName;
 }
 
 export const categories: CategoryInfo[] = [
-  { key: "category.vehicles", icon: "🚗" },
-  { key: "category.construction", icon: "🏗️" },
-  { key: "category.cameras", icon: "📷" },
-  { key: "category.camping", icon: "⛺" },
-  { key: "category.party", icon: "🎉" },
-  { key: "category.electronics", icon: "📱" },
-  { key: "category.household", icon: "🏠" },
-  { key: "category.realestate", icon: "🏢" },
-  { key: "category.other", icon: "📦" },
+  { key: "category.vehicles", iconName: "car" },
+  { key: "category.construction", iconName: "construction" },
+  { key: "category.cameras", iconName: "camera" },
+  { key: "category.camping", iconName: "tent" },
+  { key: "category.party", iconName: "party" },
+  { key: "category.electronics", iconName: "electronics" },
+  { key: "category.household", iconName: "home" },
+  { key: "category.realestate", iconName: "building" },
+  { key: "category.other", iconName: "package" },
 ];

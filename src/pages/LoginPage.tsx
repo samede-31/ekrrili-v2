@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useI18n } from "../i18n/I18nContext";
 import { Link } from "react-router-dom";
+import { Icon } from "../components/Icons";
 
 export function LoginPage() {
   const { t } = useI18n();
@@ -15,18 +16,23 @@ export function LoginPage() {
     <div className="container-app section-padding animate-fade-in">
       <div className="mx-auto max-w-md">
         <div className="card p-8">
-          <div className="text-center mb-6">
-            <h1 className="text-2xl font-bold text-neutral-900">
+          {/* Header */}
+          <div className="text-center mb-8">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-500/10 text-primary-400 mb-4 ring-1 ring-primary-500/20">
+              <Icon name="user" size={26} />
+            </div>
+            <h1 className="text-xl font-bold text-ink-50">
               {t("login.title")}
             </h1>
-            <p className="mt-2 text-sm text-neutral-500">
+            <p className="mt-2 text-sm text-ink-400">
               {t("login.subtitle")}
             </p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-medium text-neutral-700 mb-1.5">
+              <label className="block text-sm font-medium text-ink-200 mb-1.5">
                 {t("login.email.label")}
               </label>
               <input
@@ -40,7 +46,7 @@ export function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-neutral-700 mb-1.5">
+              <label className="block text-sm font-medium text-ink-200 mb-1.5">
                 {t("login.password.label")}
               </label>
               <input
@@ -58,20 +64,26 @@ export function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-neutral-500">
+          <p className="mt-6 text-center text-sm text-ink-400">
             {t("login.signup")}
           </p>
 
-          <div className="mt-6 rounded-xl bg-warning-50 border border-warning-200 px-4 py-3">
-            <p className="text-xs text-warning-800 text-center">
+          {/* Demo notice */}
+          <div className="mt-6 flex items-start gap-2.5 rounded-xl bg-accent-500/10 border border-accent-500/20 px-4 py-3">
+            <Icon name="shield" size={18} className="text-accent-400 shrink-0 mt-0.5" />
+            <p className="text-xs text-accent-300 leading-relaxed">
               {t("login.note")}
             </p>
           </div>
         </div>
 
         <p className="mt-6 text-center">
-          <Link to="/" className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors">
-            ← {t("nav.home")}
+          <Link
+            to="/"
+            className="flex items-center justify-center gap-1.5 text-sm text-ink-400 hover:text-ink-100 transition-colors"
+          >
+            <Icon name="arrow-left" size={16} className="rtl:rotate-180" />
+            {t("login.back")}
           </Link>
         </p>
       </div>

@@ -15,12 +15,12 @@ export function Footer() {
   const { t } = useI18n();
 
   return (
-    <footer className="border-t border-neutral-200 bg-white mt-auto">
+    <footer className="border-t border-ink-800/80 bg-surface-card mt-auto">
       <div className="container-app py-10">
         <div className="flex flex-col sm:flex-row justify-between gap-8">
           <div className="max-w-xs">
             <Logo />
-            <p className="mt-3 text-sm text-neutral-500 leading-relaxed">
+            <p className="mt-3 text-sm text-ink-400 leading-relaxed">
               {t("app.tagline")}
             </p>
           </div>
@@ -30,7 +30,7 @@ export function Footer() {
               <Link
                 key={link.labelKey}
                 to={link.to}
-                className="text-sm text-neutral-500 hover:text-neutral-900 transition-colors"
+                className="text-sm text-ink-400 hover:text-ink-100 transition-colors"
               >
                 {t(link.labelKey)}
               </Link>
@@ -38,8 +38,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-neutral-100">
-          <p className="text-xs text-neutral-400 text-center">
+        <div className="mt-8 pt-6 border-t border-ink-800/60">
+          <p className="text-xs text-ink-500 text-center">
             {t("footer.rights")}
           </p>
         </div>
